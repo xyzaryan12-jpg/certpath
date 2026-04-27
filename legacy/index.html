@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CertPath — Certification Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">◈</span>
+      <span class="brand-name">CertPath</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Dashboard</a>
+      <a href="certifications.html" class="nav-link">Certifications</a>
+      <a href="topics.html" class="nav-link">Topics</a>
+      <a href="milestones.html" class="nav-link">Milestones</a>
+      <a href="progress.html" class="nav-link">Progress</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mob-link active">Dashboard</a>
+    <a href="certifications.html" class="mob-link">Certifications</a>
+    <a href="topics.html" class="mob-link">Topics</a>
+    <a href="milestones.html" class="mob-link">Milestones</a>
+    <a href="progress.html" class="mob-link">Progress</a>
+  </div>
+
+  <main class="main-content">
+    <div class="page-hero">
+      <div class="hero-text">
+        <h1 class="hero-title">Your learning <em>journey</em></h1>
+        <p class="hero-sub">Track every certification, milestone, and topic in one place.</p>
+      </div>
+      <a href="certifications.html" class="btn-hero">+ Add Certification</a>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <!-- Active Certs -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">Active preparations</h2>
+        <a href="certifications.html" class="link-more">View all →</a>
+      </div>
+      <div class="cert-cards" id="activeCerts"></div>
+    </section>
+
+    <!-- Upcoming Milestones -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">Upcoming milestones</h2>
+        <a href="milestones.html" class="link-more">View all →</a>
+      </div>
+      <div class="milestone-list" id="upcomingMilestones"></div>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">Recently completed topics</h2>
+        <a href="topics.html" class="link-more">View all →</a>
+      </div>
+      <div class="activity-list" id="recentTopics"></div>
+    </section>
+  </main>
+
+  <script src="storage.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

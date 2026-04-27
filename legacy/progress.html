@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progress — CertPath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><span class="brand-icon">◈</span><span class="brand-name">CertPath</span></div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Dashboard</a>
+      <a href="certifications.html" class="nav-link">Certifications</a>
+      <a href="topics.html" class="nav-link">Topics</a>
+      <a href="milestones.html" class="nav-link">Milestones</a>
+      <a href="progress.html" class="nav-link active">Progress</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html" class="mob-link">Dashboard</a>
+    <a href="certifications.html" class="mob-link">Certifications</a>
+    <a href="topics.html" class="mob-link">Topics</a>
+    <a href="milestones.html" class="mob-link">Milestones</a>
+    <a href="progress.html" class="mob-link active">Progress</a>
+  </div>
+
+  <main class="main-content">
+    <div class="page-heading">
+      <h1 style="font-family:var(--font-head);font-size:clamp(22px,4vw,32px);font-weight:700;letter-spacing:-0.5px">Progress Overview</h1>
+      <p style="color:var(--text2);font-size:14px;margin-top:4px">A complete view of your certification preparation journey</p>
+    </div>
+
+    <!-- Summary stats -->
+    <div class="stats-grid" id="progressStats" style="margin-bottom:2rem"></div>
+
+    <!-- Per-cert progress bars -->
+    <div class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">Per-certification progress</h2>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:1.5rem" id="certProgressBars"></div>
+    </div>
+
+    <!-- Visual charts -->
+    <div class="progress-overview" id="chartsGrid">
+      <div class="progress-chart-card">
+        <h3>Topic completion by difficulty</h3>
+        <canvas id="diffChart" height="180"></canvas>
+      </div>
+      <div class="progress-chart-card">
+        <h3>Certification status breakdown</h3>
+        <canvas id="statusChart" height="180"></canvas>
+      </div>
+    </div>
+
+    <!-- Milestone Timeline -->
+    <div class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">Milestone timeline</h2>
+      </div>
+      <div id="msTimeline"></div>
+    </div>
+
+    <!-- Export -->
+    <div class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">Data management</h2>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-secondary" onclick="exportData()">⬇ Export all data (JSON)</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('importFile').click()">⬆ Import data</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+        <button class="btn btn-danger" onclick="clearAllData()">✕ Clear all data</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="storage.js"></script>
+  <script src="progress.js"></script>
+</body>
+</html>

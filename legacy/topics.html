@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topics — CertPath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><span class="brand-icon">◈</span><span class="brand-name">CertPath</span></div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Dashboard</a>
+      <a href="certifications.html" class="nav-link">Certifications</a>
+      <a href="topics.html" class="nav-link active">Topics</a>
+      <a href="milestones.html" class="nav-link">Milestones</a>
+      <a href="progress.html" class="nav-link">Progress</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html" class="mob-link">Dashboard</a>
+    <a href="certifications.html" class="mob-link">Certifications</a>
+    <a href="topics.html" class="mob-link active">Topics</a>
+    <a href="milestones.html" class="mob-link">Milestones</a>
+    <a href="progress.html" class="mob-link">Progress</a>
+  </div>
+
+  <main class="main-content">
+    <div class="page-hero">
+      <div class="hero-text">
+        <h1 style="font-family:var(--font-head);font-size:clamp(22px,4vw,32px);font-weight:700;letter-spacing:-0.5px">Study Topics</h1>
+        <p style="color:var(--text2);font-size:14px;margin-top:4px">Track every topic across all your certifications</p>
+      </div>
+      <button class="btn btn-primary" onclick="openAddModal()">+ Add Topic</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="topicStats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:1.5rem"></div>
+
+    <!-- Filters -->
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1.5rem;align-items:center">
+      <div class="filter-bar" style="margin:0;flex:1">
+        <button class="filter-btn active" onclick="setFilter('all',this)" data-f="all">All</button>
+        <button class="filter-btn" onclick="setFilter('pending',this)" data-f="pending">Pending</button>
+        <button class="filter-btn" onclick="setFilter('done',this)" data-f="done">Completed</button>
+        <button class="filter-btn" onclick="setFilter('easy',this)" data-f="easy">Easy</button>
+        <button class="filter-btn" onclick="setFilter('medium',this)" data-f="medium">Medium</button>
+        <button class="filter-btn" onclick="setFilter('hard',this)" data-f="hard">Hard</button>
+      </div>
+      <select class="form-input" id="certFilter" onchange="renderTopics()" style="width:auto;min-width:180px;padding:8px 12px;font-size:13px">
+        <option value="all">All Certifications</option>
+      </select>
+    </div>
+
+    <!-- Search -->
+    <div class="table-search" style="max-width:100%;margin-bottom:1.25rem">
+      <span style="color:var(--text3)">⌕</span>
+      <input type="text" id="searchInput" placeholder="Search topics..." oninput="renderTopics()" />
+    </div>
+
+    <div class="topic-grid" id="topicGrid"></div>
+  </main>
+
+  <!-- Add Topic Modal -->
+  <div class="modal-overlay" id="topicModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="topicModalTitle">Add Topic</div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="form-grid cols-1">
+        <div class="form-group">
+          <label class="form-label">Certification *</label>
+          <select class="form-input" id="fCertId"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Topic Name *</label>
+          <input class="form-input" id="fTopicName" placeholder="e.g. VPC & Networking" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Difficulty</label>
+          <select class="form-input" id="fDifficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <textarea class="form-input" id="fTopicNotes" placeholder="Study notes, references, links..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="saveTopic()">Save Topic</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="topics.js"></script>
+</body>
+</html>

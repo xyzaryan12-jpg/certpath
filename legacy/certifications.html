@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certifications — CertPath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand"><span class="brand-icon">◈</span><span class="brand-name">CertPath</span></div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Dashboard</a>
+      <a href="certifications.html" class="nav-link active">Certifications</a>
+      <a href="topics.html" class="nav-link">Topics</a>
+      <a href="milestones.html" class="nav-link">Milestones</a>
+      <a href="progress.html" class="nav-link">Progress</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="../index.html" class="mob-link">Dashboard</a>
+    <a href="certifications.html" class="mob-link active">Certifications</a>
+    <a href="topics.html" class="mob-link">Topics</a>
+    <a href="milestones.html" class="mob-link">Milestones</a>
+    <a href="progress.html" class="mob-link">Progress</a>
+  </div>
+
+  <main class="main-content">
+    <!-- List View -->
+    <div id="listView">
+      <div class="page-hero">
+        <div class="hero-text">
+          <h1 class="page-heading" style="margin:0"><h1 style="font-family:var(--font-head);font-size:clamp(22px,4vw,32px);font-weight:700;letter-spacing:-0.5px">Certifications</h1>
+          <p style="color:var(--text2);font-size:14px;margin-top:4px">Manage all certifications you are preparing for</p></h1>
+        </div>
+        <button class="btn btn-primary" onclick="openAddModal()">+ Add Certification</button>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">All</button>
+        <button class="filter-btn" data-filter="in_progress" onclick="setFilter('in_progress',this)">In Progress</button>
+        <button class="filter-btn" data-filter="not_started" onclick="setFilter('not_started',this)">Not Started</button>
+        <button class="filter-btn" data-filter="completed" onclick="setFilter('completed',this)">Completed</button>
+        <button class="filter-btn" data-filter="on_hold" onclick="setFilter('on_hold',this)">On Hold</button>
+      </div>
+
+      <div class="cert-cards" id="certGrid"></div>
+    </div>
+
+    <!-- Detail View -->
+    <div id="detailView" style="display:none">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;flex-wrap:wrap">
+        <button class="btn btn-ghost btn-sm" onclick="closeDetail()">← Back</button>
+        <div id="detailBreadcrumb" style="font-size:14px;color:var(--text2)"></div>
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <button class="btn btn-secondary btn-sm" onclick="openEditModal()">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteCurrent()">Delete</button>
+        </div>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-sidebar" id="detailSidebar"></div>
+        <div class="detail-main" id="detailMain"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal-overlay" id="certModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Add Certification</div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="form-label">Certification Name *</label>
+          <input class="form-input" id="fName" placeholder="e.g. AWS Solutions Architect" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Provider</label>
+          <input class="form-input" id="fProvider" placeholder="e.g. Amazon, PMI, Google" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-input" id="fStatus">
+            <option value="not_started">Not Started</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+            <option value="on_hold">On Hold</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Exam Date</label>
+          <input class="form-input" type="date" id="fExamDate" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Color Theme</label>
+          <select class="form-input" id="fColor">
+            <option value="0">Purple</option>
+            <option value="1">Green</option>
+            <option value="2">Amber</option>
+            <option value="3">Blue</option>
+            <option value="4">Teal</option>
+            <option value="5">Red</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label class="form-label">Notes</label>
+          <textarea class="form-input" id="fNotes" placeholder="Any notes about this certification..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="modalSaveBtn" onclick="saveCert()">Save</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Topic Modal -->
+  <div class="modal-overlay" id="topicModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Add Topic</div>
+        <button class="modal-close" onclick="closeTopicModal()">✕</button>
+      </div>
+      <div class="form-grid cols-1">
+        <div class="form-group">
+          <label class="form-label">Topic Name *</label>
+          <input class="form-input" id="tName" placeholder="e.g. IAM & Security" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Difficulty</label>
+          <select class="form-input" id="tDifficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <textarea class="form-input" id="tNotes" placeholder="Study notes or references..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="saveTopic()">Add Topic</button>
+        <button class="btn btn-ghost" onclick="closeTopicModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Milestone Modal -->
+  <div class="modal-overlay" id="msModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Add Milestone</div>
+        <button class="modal-close" onclick="closeMsModal()">✕</button>
+      </div>
+      <div class="form-grid cols-1">
+        <div class="form-group">
+          <label class="form-label">Milestone Title *</label>
+          <input class="form-input" id="msTitle" placeholder="e.g. Complete Chapter 3" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Target Date</label>
+          <input class="form-input" type="date" id="msTargetDate" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes</label>
+          <textarea class="form-input" id="msNotes" placeholder="Optional notes..."></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="saveMilestone()">Add Milestone</button>
+        <button class="btn btn-ghost" onclick="closeMsModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="certifications.js"></script>
+</body>
+</html>
